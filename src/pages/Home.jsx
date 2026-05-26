@@ -6,6 +6,7 @@ import { AboutSection } from "../components/AboutSection.jsx";
 import { SkillsSection } from "../components/SkillsSection.jsx";
 import { ProjectSection } from "../components/ProjectsSection.jsx";
 import { ContactSection } from "../components/ContactSection.jsx";
+import { Footer } from "@/components/Footer.jsx";
 
 export const Home = () => {
 
@@ -25,8 +26,6 @@ export const Home = () => {
             <ProjectSection />
             <ContactSection />
         </main>
-
-
-        {/*Footer*/}
+        <Footer />
     </div>;
 };
