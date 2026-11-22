@@ -1,79 +1,87 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-
 const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-
-
-]
+  { name: "Home", href: "#hero" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Contact", href: "#contact" },
+];
 
 export const Navbar = () => {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.screenY > 10)
-        }
-        window.addEventListener("scroll", handleScroll)
-        return () => {
-            window.removeEventListener("scroll", handleScroll)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-        }
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    }, []);
-    return (
-        <nav className={cn(
-            "fixed w-full z-40 transition-all duration-300",
-            isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-xs" : "py-5"
+  return (
+    <>
+      <nav
+        className={cn(
+          "fixed w-full z-50 transition-all duration-300",
+          isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-sm" : "py-4"
         )}
-        >
-            <div className="container flex items-center justify-between">
-                <a href="#hero"
-                    className="text-xl font-bold text-primary flex item-center">
-                    <span className="relative z-10">
-                        <span className="text-glow text-foreground">CyberBodda</span> Portfolio
-                    </span>
-                </a>
-                {/* screen nav*/}
-                <div className="hidden md:flex space-x-8">
-                    {navItems.map((item, key) => (
-                        <a className="text-foreground/80 hover:text-primary transition-color duration-300"
-                            key={key}
-                            href={item.href}>
-                            {item.name}
-                        </a>
-                    ))}
-                </div>
-                {/* mobile nav*/}
+      >
+        <div className="container flex items-center justify-between">
+          <a href="#hero" className="text-xl font-bold text-primary flex items-center">
+            <span className="relative z-10">
+              <span className="text-glow text-foreground">CyberBodda</span> Portfolio
+            </span>
+          </a>
 
-                    <button onClick={() => setIsMenuOpen((prev) => !prev)} className="md:hidden p-2 text-foreground z-50"
-                        aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}> {isMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+          {/* desktop nav */}
+          <div className="hidden md:flex space-x-8">
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-foreground/80 hover:text-primary transition-colors duration-300"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
 
-                <div className={cn("fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
-                                    "transition-all duration-300 md:hidden",
-                                    isMenuOpen 
-                                    ? "opacity-100 pointer-event-auto" 
-                                    : "opacity-0 pointer-event-none"
-                )}>
-                    <div className="flex flex-col space-y-8 text-xl">
-                        {navItems.map((item, key) => (
-                            <a className="text-foreground/80 hover:text-primary transition-color duration-300"
-                                key={key}
-                                href={item.href}
-                                onClick={() => setIsMenuOpen(false)}
-                                >
-                                {item.name}
-                            </a>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </nav>
-    )
+          {/* mobile toggle */}
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 text-foreground z-50"
+            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* mobile overlay, outside the nav */}
+      <div
+        className={cn(
+          "fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
+          "transition-all duration-300 md:hidden",
+          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        )}
+      >
+        <div className="flex flex-col space-y-8 text-xl">
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              onClick={() => setIsMenuOpen(false)}
+              className="text-foreground/80 hover:text-primary transition-colors duration-300"
+            >
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </>
+  );
 };

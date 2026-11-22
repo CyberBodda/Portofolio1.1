@@ -1,17 +1,20 @@
-import { ArrowUp, CopyrightIcon } from "lucide-react"
-
-
+import { ArrowUp, CopyrightIcon } from "lucide-react";
 
 export const Footer = () => {
-    return (
-        <footer className="py-5 px-4 relative text-center border-t border-border mt-6 container flex pt-4 justify-between ">
-            <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <CopyrightIcon className="h-4 w-4 text-sm text-muted-foreground" /> 
-                {new Date().getFullYear()} Abdelrahman Elmasry. All rights reserved.
-            </p>
-            <a href="#hero" className=" rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors">
-                <ArrowUp size={35} />
-            </a>
-        </footer>
-    )
-}
+  return (
+    <footer className="container mx-auto relative flex items-center justify-between gap-4 py-5 px-4 mt-6 border-t border-border">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <CopyrightIcon className="h-4 w-4" />
+        {new Date().getFullYear()} Abdelrahman Elmasry. All rights reserved.
+      </p>
+
+      <a
+        href="#hero"
+        aria-label="Back to top"
+        className="shrink-0 p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+      >
+        <ArrowUp size={20} />
+      </a>
+    </footer>
+  );
+};

@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
+/* Makes `dark:` utilities follow the .dark class that ThemeToggle puts on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
+
+  /* These were missing: bg-secondary, text-secondary-foreground and
+     text-muted-foreground are used in your components but had no color defined */
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted-foreground: hsl(var(--muted-foreground));
 
   --color-card: hsl(var(--card));
   --color-animation: hsl(var(--animation));
@@ -63,23 +73,42 @@
   }
 }
 
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
 @layer base {
+  /* ---------- Light mode: soft lavender-white, deep ink text, violet accent ---------- */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 245 35% 95%;
+    --foreground: 235 30% 14%;
     --card: 0 0% 100%;
-    --primary: 250 32% 10%;
-    --primary-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
+    --primary: 250 60% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 245 35% 91%;
+    --secondary-foreground: 235 30% 20%;
+    --muted-foreground: 235 12% 40%;
+    --border: 240 22% 90%;
+    --input: 240 22% 86%;
+    --animation: 250 60% 52%;
+    color-scheme: light;
   }
 
+  /* ---------- Dark mode (your original values, plus the new tokens) ---------- */
   .dark {
     --background: 222 47% 4%;
     --foreground: 213 31% 91%;
     --card: 222 47% 8%;
     --primary: 250 65% 65%;
     --primary-foreground: 213 31% 91%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 213 31% 91%;
+    --muted-foreground: 215 20% 65%;
     --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --animation: 250 65% 65%;
+    color-scheme: dark;
   }
 
   * {
@@ -140,7 +169,7 @@
 }
 
 @utility star {
-  @apply absolute rounded-full bg-white;
+  @apply absolute rounded-full  bg-white;
   box-shadow: 0 0 10px 2px rgba(255, 255, 0, 0.4);
 }
 
@@ -154,4 +183,92 @@
   margin: 0 auto;
   padding: 0;
   text-align: center;
+}
+
+/* =====================================================================
+   Light mode polish. Every rule is scoped to html:not(.dark),
+   so dark mode looks exactly as it did before.
+   ===================================================================== */
+
+/* White stars and meteors (with yellow glows) don't belong on a light background */
+html:not(.dark) .star,
+html:not(.dark) .meteor {
+  display: none;
+}
+
+/* Pastel blobs that drift, swell and shift color. Two layers run on
+   different timings so the motion feels organic. Only transform and
+   filter are animated, which the GPU handles smoothly. */
+@keyframes blob-a {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(0.85); filter: hue-rotate(0deg); }
+  100% { transform: translate3d(5%, 4%, 0) scale(1.35);   filter: hue-rotate(35deg); }
+}
+@keyframes blob-b {
+  0%   { transform: translate3d(4%, 3%, 0) scale(1.3);    filter: hue-rotate(0deg); }
+  100% { transform: translate3d(-5%, -4%, 0) scale(0.85); filter: hue-rotate(-40deg); }
+}
+
+html:not(.dark) body::before,
+html:not(.dark) body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform, filter;
+}
+
+html:not(.dark) body::before {
+  background:
+    radial-gradient(52rem 39rem at 19% 17%, hsl(255 90% 80% / 0.85),  transparent 62%),
+    radial-gradient(47rem 36rem at 81% 21%, hsl(320 85% 84% / 0.70), transparent 62%);
+  animation: blob-a 16s ease-in-out infinite alternate;
+}
+html:not(.dark) body::after {
+  background:
+    radial-gradient(50rem 39rem at 76% 81%, hsl(210 95% 80% / 0.75), transparent 62%),
+    radial-gradient(39rem 31rem at 21% 80%, hsl(25 100% 83% / 0.65),  transparent 62%);
+  animation: blob-b 22s ease-in-out infinite alternate;
+}
+
+/* A faint dot grid that fades out toward the edges, for texture.
+   It lives on <html> so it can sit above the blobs. */
+html:not(.dark)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(hsl(250 30% 40% / 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* A glow on dark text just looks smudgy */
+html:not(.dark) .text-glow {
+  text-shadow: none;
+}
+
+/* White cards need a hairline edge and a whisper of shadow to lift off the page */
+html:not(.dark) .gradient-border {
+  border-color: hsl(var(--border));
+  box-shadow:
+    0 1px 2px hsl(240 30% 20% / 0.04),
+    0 10px 28px -14px hsl(250 40% 30% / 0.14);
+}
+
+html:not(.dark) .card-hover:hover {
+  box-shadow:
+    0 1px 2px hsl(240 30% 20% / 0.05),
+    0 18px 38px -14px hsl(250 45% 35% / 0.24);
+}
+
+/* Violet-tinted lift under the primary button instead of a neon halo */
+html:not(.dark) .cosmic-button:hover {
+  box-shadow: 0 10px 24px -8px hsl(250 60% 52% / 0.55);
+}
+
+html:not(.dark) ::selection {
+  background: hsl(250 60% 52% / 0.18);
 }
