@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { cn } from "../lib/utils.js";
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(true); // default to true
+    const [isDarkMode, setIsDarkMode] = useState(false); // default to true
 
     useEffect(() => {
         const storedTheme = localStorage.getItem("theme");
 
-        if (storedTheme === "light") {
+        if (storedTheme === "dark") {
             setIsDarkMode(false);
             document.documentElement.classList.remove("dark");
         } else {
