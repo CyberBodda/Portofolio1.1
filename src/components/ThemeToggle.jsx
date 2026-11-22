@@ -3,25 +3,22 @@ import { useEffect, useState } from "react";
 import { cn } from "../lib/utils.js";
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(false); // default to true
+    const [isDarkMode, setIsDarkMode] = useState(false);
 
     useEffect(() => {
         const storedTheme = localStorage.getItem("theme");
 
         if (storedTheme === "dark") {
-            setIsDarkMode(false);
-            document.documentElement.classList.remove("dark");
-        } else {
-            // no stored theme, or stored theme is "dark" -> default to dark
             setIsDarkMode(true);
             document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
+        } else {
+            setIsDarkMode(false);
+            document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
         }
     }, []);
 
     const toggleTheme = () => {
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("theme", "light");
         if (isDarkMode) {
             document.documentElement.classList.remove("dark");
             localStorage.setItem("theme", "light");
@@ -38,7 +35,7 @@ export const ThemeToggle = () => {
             onClick={toggleTheme}
             aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             className={cn(
-                "fixed max-sm:hidden top-4 right-4 z-60  rounded-full transition-colors duration-300",
+                "fixed max-sm:hidden top-4 right-4 z-60 rounded-full transition-colors duration-300",
                 "focus:outline-hidden"
             )}
         >
