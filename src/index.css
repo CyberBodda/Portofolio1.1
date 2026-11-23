@@ -24,10 +24,10 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
   --animate-fade-in: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
-  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
+  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.4s forwards;
+  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.6s forwards;
+  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.8s forwards;
+  --animate-fade-in-delay-4: fade-in 0.7s ease-out 1s forwards;
   --animate-meteor: meteor 5s linear infinite;
 
   @keyframes float {
@@ -92,6 +92,7 @@
     --border: 240 22% 90%;
     --input: 240 22% 86%;
     --animation: 250 60% 52%;
+    --gradient-end: 320 70% 52%;
     color-scheme: light;
   }
 
@@ -108,6 +109,7 @@
     --border: 217 33% 20%;
     --input: 217 33% 20%;
     --animation: 250 65% 65%;
+    --gradient-end: 320 80% 70%;
     color-scheme: dark;
   }
 
@@ -149,6 +151,14 @@
 @utility text-glow {
   @apply relative;
   text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--gradient-end)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 @utility card-hover {
@@ -212,7 +222,7 @@ html:not(.dark) body::before,
 html:not(.dark) body::after {
   content: "";
   position: fixed;
-  inset: -15%;
+  inset: -25%;
   z-index: -2;
   pointer-events: none;
   will-change: transform, filter;
@@ -224,6 +234,7 @@ html:not(.dark) body::before {
     radial-gradient(47rem 36rem at 81% 21%, hsl(320 85% 84% / 0.70), transparent 62%);
   animation: blob-a 16s ease-in-out infinite alternate;
 }
+
 html:not(.dark) body::after {
   background:
     radial-gradient(50rem 39rem at 76% 81%, hsl(210 95% 80% / 0.75), transparent 62%),
