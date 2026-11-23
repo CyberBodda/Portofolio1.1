@@ -1,45 +1,24 @@
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
-import { cn } from "../lib/utils.js";
+import { cn } from "@/lib/utils";
+import { useTheme } from "@/hooks/use-theme";
 
-export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
-
-    useEffect(() => {
-        const storedTheme = localStorage.getItem("theme");
-
-        if (storedTheme === "dark") {
-            setIsDarkMode(true);
-            document.documentElement.classList.add("dark");
-        } else {
-            setIsDarkMode(false);
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        }
-    }, []);
-
-    const toggleTheme = () => {
-        if (isDarkMode) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-            setIsDarkMode(false);
-        } else {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-            setIsDarkMode(true);
-        }
-    };
+// variant="floating": fixed top-right button for desktop (hidden below md)
+// variant="inline":   normal button you can place inside the navbar / mobile menu
+export const ThemeToggle = ({ variant = "floating", className }) => {
+    const { isDark, toggle } = useTheme();
 
     return (
         <button
-            onClick={toggleTheme}
-            aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={toggle}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className={cn(
-                "fixed max-sm:hidden top-4 right-4 z-60 rounded-full transition-colors duration-300",
-                "focus:outline-hidden"
+                "p-2 rounded-full transition-colors duration-300 focus:outline-hidden",
+                variant === "floating" && "fixed max-md:hidden top-2 right-2 z-[60]", 
+                variant === "inline" && "hover:bg-primary/10",
+                className
             )}
         >
-            {isDarkMode ? (
+            {isDark ? (
                 <Sun className="h-6 w-6 text-yellow-300" />
             ) : (
                 <Moon className="h-6 w-6 text-blue-900" />

@@ -31,6 +31,7 @@ export const ContactSection = () => {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
+        subject: "",
         message: "",
     })
 
@@ -48,7 +49,11 @@ export const ContactSection = () => {
             const response = await fetch("https://formspree.io/f/xyeydlad", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    // Formspree uses _subject as the subject line of the email you receive
+                    _subject: formData.subject ? `Portfolio: ${formData.subject}` : "New portfolio message",
+                }),
             });
 
             if (!response.ok) {
@@ -59,7 +64,7 @@ export const ContactSection = () => {
                 title: "Message Sent",
                 description: "Thank you for your message. I'll get back to you soon!"
             });
-            setFormData({ name: "", email: "", message: "" });
+            setFormData({ name: "", email: "", subject: "", message: "" });
         } catch (error) {
             console.error("Contact form error:", error);
             toast({
@@ -72,7 +77,7 @@ export const ContactSection = () => {
         }
     }
     return (
-        <section className="py-24 px-4 relative" id="contact">
+        <section className="py-24 px-4 relative bg-secondary/30" id="contact">
             <div className="container mx-auto max-w-5xl">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
                     Get In <span className="text-primary"> Touch</span>
@@ -167,6 +172,19 @@ export const ContactSection = () => {
                                     onChange={handleChange}
                                     className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
                                     placeholder="youremail@email.com" />
+                            </div>
+
+                            <div>
+                                <label htmlFor="subject" className="block text-sm font-medium mb-2"> Subject</label>
+                                <input
+                                    type="text"
+                                    id="subject"
+                                    name="subject"
+                                    required
+                                    value={formData.subject}
+                                    onChange={handleChange}
+                                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
+                                    placeholder="What's this about?" />
                             </div>
 
                             <div>

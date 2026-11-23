@@ -51,7 +51,7 @@ export const AboutSection = () => {
               using React, Tailwind CSS, and the modern JavaScript ecosystem.
             </p>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
+            <div className="flex flex-wrap justify-center gap-3 mt-4">
               {techStack.map((tech) => (
                 <span
                   key={tech}
@@ -69,7 +69,7 @@ export const AboutSection = () => {
               on user-centric communication to every project I build.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
               <a href="#contact" className="cosmic-button">
                 Get In Touch!
               </a>

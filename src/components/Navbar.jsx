@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
   { name: "Home", href: "#hero" },
@@ -14,6 +15,8 @@ export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     handleScroll();
@@ -21,18 +24,46 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // While the menu is open: lock page scroll and let Escape close it
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    const onKeyDown = (e) => e.key === "Escape" && setIsMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen]);
+
+  // If the window grows to desktop width, close the mobile menu
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e) => e.matches && setIsMenuOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <>
       <nav
         className={cn(
           "fixed w-full z-50 transition-all duration-300",
-          isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-sm" : "py-4"
+          isMenuOpen
+            ? "py-4 bg-transparent"
+            : isScrolled
+            ? "py-3 bg-background/80 backdrop-blur-md shadow-sm"
+            : "py-4"
         )}
       >
         <div className="container flex items-center justify-between">
-          <a href="#hero" className="text-xl font-bold text-primary flex items-center">
+          <a
+            href="#hero"
+            onClick={closeMenu}
+            className="text-xl font-bold text-primary flex items-center"
+          >
             <span className="relative z-10">
-              <span className="text-glow text-foreground">CyberBodda</span> Portfolio
+              <span className="text-glow text-foreground">CyberBodda</span>{" "}
+              Portfolio
             </span>
           </a>
 
@@ -49,37 +80,72 @@ export const Navbar = () => {
             ))}
           </div>
 
-          {/* mobile toggle */}
-          <button
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 text-foreground z-50"
-            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* mobile controls: theme toggle + hamburger */}
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle variant="inline" />
+            <button
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              className="p-2 text-foreground"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* mobile overlay, outside the nav */}
+      {/* mobile menu, outside the <nav> so the nav's blur can't break its fixed positioning */}
       <div
+        id="mobile-menu"
         className={cn(
-          "fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
-          "transition-all duration-300 md:hidden",
-          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          "fixed inset-0 z-40 md:hidden flex flex-col bg-background/95 backdrop-blur-xl",
+          "transition-[opacity,visibility] duration-300",
+          isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         )}
       >
-        <div className="flex flex-col space-y-8 text-xl">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="text-foreground/80 hover:text-primary transition-colors duration-300"
-            >
-              {item.name}
-            </a>
-          ))}
+        <div className="flex-1 flex flex-col justify-center px-8 pt-24 text-left">
+          <ul>
+            {navItems.map((item, i) => (
+              <li
+                key={item.name}
+                style={{ transitionDelay: isMenuOpen ? `${100 + i * 60}ms` : "0ms" }}
+                className={cn(
+                  "transition-all duration-500 ease-out",
+                  isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                )}
+              >
+                <a
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="flex items-baseline gap-4 py-4 border-b border-border text-3xl font-semibold text-foreground/90 hover:text-primary transition-colors duration-300"
+                >
+                  <span className="text-sm font-mono text-primary/70 tabular-nums">
+                    0{i + 1}
+                  </span>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div
+          style={{ transitionDelay: isMenuOpen ? "450ms" : "0ms" }}
+          className={cn(
+            "px-8 pb-10 flex items-center justify-between gap-4 text-left transition-all duration-500 ease-out",
+            isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          )}
+        >
+          <span className="text-sm text-muted-foreground">Cairo, Egypt</span>
+          <a
+            href="#contact"
+            onClick={closeMenu}
+            className="cosmic-button inline-flex items-center gap-2"
+          >
+            Let’s talk <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </>
