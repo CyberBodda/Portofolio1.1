@@ -1,9 +1,22 @@
-import { Mail, MapPin, Phone, PhoneCall, Send } from "lucide-react"
-import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa"
+import { Mail, MapPin, PhoneCall, Send } from "lucide-react"
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa"
 import { cn } from "../lib/utils"
 import { useToast } from "../hooks/use-toast"
 import { useInView } from "../hooks/use-in-view"
 import { useState } from "react"
+
+const contactInfo = [
+    { icon: Mail, label: "Email", value: "abdelrahmanelmasry096@gmail.com", href: "mailto:abdelrahmanelmasry096@gmail.com" },
+    { icon: PhoneCall, label: "Phone", value: "+20 10 3162 3223", href: "tel:+201031623223" },
+    { icon: MapPin, label: "Location", value: "Cairo, Egypt" },
+];
+
+const socials = [
+    { icon: FaGithub, label: "GitHub", href: "https://github.com/CyberBodda" },
+    { icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/abdelrahman-elmasry-888576393/" },
+    { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/_aelmasry_/" },
+    { icon: FaFacebook, label: "Facebook", href: "https://www.facebook.com/abdelrahman.sameh.5811/" },
+];
 
 // Fades and slides its children up the first time they scroll into view.
 const Reveal = ({ children, delay = 0, className }) => {
@@ -80,7 +93,7 @@ export const ContactSection = () => {
         <section className="py-24 px-4 relative bg-secondary/30" id="contact">
             <div className="container mx-auto max-w-5xl">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                    Get In <span className="text-primary"> Touch</span>
+                    Get In <span className="text-primary">Touch</span>
                 </h2>
                 <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
                     Ready to bring your vision to life?
@@ -89,67 +102,58 @@ export const ContactSection = () => {
                     Let’s collaborate to build something functional, intuitive, and truly impactful.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items ">
-                    <Reveal className="space-y-8 mt-6">
-                        <h3 className="text-2xl font-semibold mb-6 pl-16 max-[401px]:pl-9 ">Contact Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <Reveal className="space-y-10 md:pt-8">
+                        <h3 className="text-2xl font-semibold">Contact Information</h3>
 
-                        <div className="space-y-6 justify-center">
-                            <div className="flex items-start gap-x-4">
-                                <div className="p-3 rounded-full bg-primary/10 max-[401px]:p-1 ">
-                                    <Mail className="h-6 w-6 text-primary" /> {""}
-                                </div>
-                                <div className="flex flex-col space-y-1 m-auto ">
-                                    <h4 className="font-medium">Email</h4>
-                                    <a href="mailto:abdelrahmanelmasry096@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                                        abdelrahmanelmasry096@gmail.com
+                        <ul className="space-y-6">
+                            {contactInfo.map(({ icon: Icon, label, value, href }) => (
+                                <li key={label} className="flex items-center gap-4">
+                                    <div className="p-3 rounded-full bg-primary/10 shrink-0">
+                                        <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <h4 className="font-medium">{label}</h4>
+                                        {href ? (
+                                            <a
+                                                href={href}
+                                                className="text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors break-all"
+                                            >
+                                                {value}
+                                            </a>
+                                        ) : (
+                                            <p className="text-muted-foreground">{value}</p>
+                                        )}
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div>
+                            <h4 className="font-medium mb-4">Connect With Me</h4>
+                            <div className="flex gap-3">
+                                {socials.map(({ icon: Icon, label, href }) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={label}
+                                        className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+                                    >
+                                        <Icon size={20} />
                                     </a>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-x-4">
-                                <div className="p-3 rounded-full bg-primary/10 max-[401px]:p-1 max-[401px]:mr-0 ">
-                                    <PhoneCall className="h-6 w-6 text-primary" /> {""}
-                                </div>
-                                <div className="flex flex-col space-y-1 m-auto ">
-                                    <h4 className="font-medium">Phone</h4>
-                                    <a href="tel:+201031623223" className="text-muted-foreground hover:text-primary transition-colors">
-                                        +20 10 3162 3223
-                                    </a>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-x-4">
-                                <div className="p-3 rounded-full bg-primary/10 max-[401px]:p-1 ">
-                                    <MapPin className="h-6 w-6 text-primary  " /> {""}
-                                </div>
-                                <div className="flex flex-col space-y-1 m-auto ">
-                                    <h4 className="font-medium">Location</h4>
-                                    <a className="text-muted-foreground hover:text-primary transition-colors">
-                                        Cairo, Egypt
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="pl-16 max-[401px]:pl-9">
-                            <h4 className="font-medium mb-4"> Connect With Me!</h4>
-                            <div className="flex gap-x-4 justify-center">
-                                <a href="https://www.linkedin.com/in/abdelrahman-elmasry-888576393/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                                    <FaLinkedin  />
-                                </a>
-                                <a href="https://www.instagram.com/_aelmasry_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                    <FaInstagram />
-                                </a>
-                                <a href="https://www.facebook.com/abdelrahman.sameh.5811/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                    <FaFacebook />
-                                </a>
+                                ))}
                             </div>
                         </div>
                     </Reveal>
 
-                    <Reveal delay={150} className="bg-card p-8 rounded-lg shadow-xs">
-                        <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+                    <Reveal delay={150} className="gradient-border bg-card p-6 sm:p-8 rounded-lg">
+                        <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
 
                         <form className="space-y-6" onSubmit={handleSubmit}>
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium mb-2"> Your Name</label>
+                                <label htmlFor="name" className="block text-sm font-medium mb-2">Your Name</label>
                                 <input
                                     type="text"
                                     id="name"
@@ -162,7 +166,7 @@ export const ContactSection = () => {
                             </div>
 
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium mb-2"> Your Email</label>
+                                <label htmlFor="email" className="block text-sm font-medium mb-2">Your Email</label>
                                 <input
                                     type="email"
                                     id="email"
@@ -175,7 +179,7 @@ export const ContactSection = () => {
                             </div>
 
                             <div>
-                                <label htmlFor="subject" className="block text-sm font-medium mb-2"> Subject</label>
+                                <label htmlFor="subject" className="block text-sm font-medium mb-2">Subject</label>
                                 <input
                                     type="text"
                                     id="subject"
@@ -206,7 +210,7 @@ export const ContactSection = () => {
                                 type="submit"
                                 disabled={isSubmitting}
                                 className={cn(
-                                    "cosmic-button w-full flex items-center justify-center m-auto gap-2",
+                                    "cosmic-button w-full flex items-center justify-center gap-2",
                                     isSubmitting && "opacity-70 cursor-not-allowed"
                                 )}>
                                 {isSubmitting ? "Sending..." : "Send Message"}

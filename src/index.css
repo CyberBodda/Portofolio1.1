@@ -119,6 +119,8 @@
 
   html {
     @apply scroll-smooth;
+    /* Keeps section headings clear of the fixed navbar when jumping to #anchors */
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -188,12 +190,6 @@
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.3);
 }
 
-#root {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
-  text-align: center;
-}
 
 /* =====================================================================
    Light mode polish. Every rule is scoped to html:not(.dark),

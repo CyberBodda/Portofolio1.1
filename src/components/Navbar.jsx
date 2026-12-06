@@ -14,6 +14,7 @@ const navItems = [
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("hero");
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -34,6 +35,25 @@ export const Navbar = () => {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isMenuOpen]);
+
+  // Highlight the link of the section that is currently in the middle of the screen
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   // If the window grows to desktop width, close the mobile menu
   useEffect(() => {
@@ -68,21 +88,33 @@ export const Navbar = () => {
           </a>
 
           {/* desktop nav */}
-          <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors duration-300"
-              >
-                {item.name}
-              </a>
-            ))}
+          <div className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => {
+              const isActive = activeId === item.href.slice(1);
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "relative py-1 transition-colors duration-300 hover:text-primary",
+                    "after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:rounded-full after:bg-primary",
+                    "after:origin-left after:transition-transform after:duration-300",
+                    isActive
+                      ? "text-primary after:scale-x-100"
+                      : "text-foreground/80 after:scale-x-0"
+                  )}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
+            <ThemeToggle className="-ml-2" />
           </div>
 
           {/* mobile controls: theme toggle + hamburger */}
           <div className="flex items-center gap-1 md:hidden">
-            <ThemeToggle variant="inline" />
+            <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen((prev) => !prev)}
               className="p-2 text-foreground"
@@ -119,7 +151,11 @@ export const Navbar = () => {
                 <a
                   href={item.href}
                   onClick={closeMenu}
-                  className="flex items-baseline gap-4 py-4 border-b border-border text-3xl font-semibold text-foreground/90 hover:text-primary transition-colors duration-300"
+                  aria-current={activeId === item.href.slice(1) ? "location" : undefined}
+                  className={cn(
+                    "flex items-baseline gap-4 py-4 border-b border-border text-3xl font-semibold hover:text-primary transition-colors duration-300",
+                    activeId === item.href.slice(1) ? "text-primary" : "text-foreground/90"
+                  )}
                 >
                   <span className="text-sm font-mono text-primary/70 tabular-nums">
                     0{i + 1}

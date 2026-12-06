@@ -133,9 +133,9 @@ export const ProjectSection = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="flex justify-center mt-12">
           <a
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
+            className="cosmic-button inline-flex items-center gap-2"
             target="_blank"
             rel="noopener noreferrer"
             href="https://github.com/CyberBodda"

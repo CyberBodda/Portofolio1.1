@@ -38,7 +38,7 @@ export const AboutSection = () => {
         >
           <div
             className={cn(
-              "space-y-6 transition-all duration-700 ease-out",
+              "space-y-6 text-center md:text-left transition-all duration-700 ease-out",
               "motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0",
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             )}
@@ -51,7 +51,7 @@ export const AboutSection = () => {
               using React, Tailwind CSS, and the modern JavaScript ecosystem.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-3 mt-4">
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
               {techStack.map((tech) => (
                 <span
                   key={tech}
@@ -69,8 +69,8 @@ export const AboutSection = () => {
               on user-centric communication to every project I build.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-              <a href="#contact" className="cosmic-button">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
+              <a href="#contact" className="cosmic-button text-center">
                 Get In Touch!
               </a>
               <a
@@ -94,8 +94,8 @@ export const AboutSection = () => {
                   inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 )}
               >
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-primary/10">
+                <div className="flex flex-col sm:flex-row items-start gap-4">
+                  <div className="p-3 rounded-full bg-primary/10 shrink-0">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
                   <div className="text-left">
