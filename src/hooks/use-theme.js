@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from "react";
 
+// The initial theme is set by the inline script in index.html before the
+// first paint (saved choice, else the OS setting). This hook keeps React in
+// sync with it and saves the visitor's choice when they toggle.
 const STORAGE_KEY = "theme";
 const root = typeof document !== "undefined" ? document.documentElement : null;
 
@@ -11,8 +14,13 @@ const readStored = () => {
   }
 };
 
-if (root) {
-  root.classList.toggle("light", readStored() !== "dark");
+// Until the visitor picks a theme themselves, follow OS changes live.
+if (typeof window !== "undefined" && window.matchMedia) {
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      if (!readStored()) root.classList.toggle("dark", e.matches);
+    });
 }
 
 // Every component using the hook watches the <html> class, so several
@@ -26,7 +34,7 @@ const subscribe = (callback) => {
 const getSnapshot = () => root.classList.contains("dark");
 
 export const useTheme = () => {
-  const isDark = useSyncExternalStore(subscribe, getSnapshot, () => true);
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, () => false);
 
   const toggle = () => {
     const next = !root.classList.contains("dark");

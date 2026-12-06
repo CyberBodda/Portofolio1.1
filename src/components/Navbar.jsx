@@ -79,11 +79,14 @@ export const Navbar = () => {
           <a
             href="#hero"
             onClick={closeMenu}
-            className="text-xl font-bold text-primary flex items-center"
+            aria-label="Abdelrahman Elmasry, back to top"
+            className="font-display text-xl font-bold flex items-center gap-2"
           >
-            <span className="relative z-10">
-              <span className="text-glow text-foreground">CyberBodda</span>{" "}
-              Portfolio
+            <span className="h-9 w-9 rounded-full bg-primary text-primary-foreground grid place-items-center text-sm tracking-tight">
+              AE
+            </span>
+            <span className="text-foreground">
+              Abdelrahman<span className="text-primary">.</span>
             </span>
           </a>
 

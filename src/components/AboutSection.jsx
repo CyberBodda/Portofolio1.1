@@ -8,17 +8,17 @@ const highlights = [
   {
     icon: Code,
     title: "Web Development",
-    text: "Focused on clean design, seamless performance, and user-centric functionality.",
+    text: "Responsive, accessible React apps with clean, maintainable code.",
   },
   {
     icon: Palette,
     title: "UX/UI Design",
-    text: "Crafting intuitive digital experiences through minimalist UI design and user-first UX strategy.",
+    text: "Simple, intuitive interfaces designed around how people actually use them.",
   },
   {
     icon: Briefcase,
     title: "Project Management",
-    text: "Structured development. I combine precise project management with clean UI/UX to ensure every project is delivered efficiently and built to scale.",
+    text: "Clear planning and communication, so projects ship on time and stay easy to grow.",
   },
 ];
 
@@ -46,9 +46,9 @@ export const AboutSection = () => {
             <h3 className="text-2xl font-semibold">Who am I?</h3>
 
             <p className="text-muted-foreground">
-              I’m Abdelrahman Elmasry, a front-end developer based in Cairo,
-              Egypt. I specialize in building responsive, accessible interfaces
-              using React, Tailwind CSS, and the modern JavaScript ecosystem.
+              I’m a front-end developer based in Cairo, Egypt. I build
+              responsive, accessible interfaces with React, TypeScript and
+              Tailwind CSS.
             </p>
 
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
@@ -63,10 +63,9 @@ export const AboutSection = () => {
             </div>
 
             <p className="text-muted-foreground">
-              With a diverse background spanning law, education, and customer
-              service, I bring a unique perspective to development—combining
-              sharp problem-solving, meticulous organization, and a deep focus
-              on user-centric communication to every project I build.
+              Before code, I worked in law, education and customer service.
+              That taught me to untangle complex problems, stay organized, and
+              always keep the person on the other side of the screen in mind.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">

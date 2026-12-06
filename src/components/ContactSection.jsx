@@ -18,6 +18,36 @@ const socials = [
     { icon: FaFacebook, label: "Facebook", href: "https://www.facebook.com/abdelrahman.sameh.5811/" },
 ];
 
+const emptyForm = { name: "", email: "", subject: "", message: "" };
+
+const fields = [
+    { name: "name", label: "Your Name", type: "text", placeholder: "Your name" },
+    { name: "email", label: "Your Email", type: "email", placeholder: "you@example.com" },
+    { name: "subject", label: "Subject", type: "text", placeholder: "What's this about?" },
+    { name: "message", label: "Your Message", placeholder: "Hello, I'd like to talk about...", multiline: true },
+];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Returns an error message, or undefined when the value is fine
+const validateField = (name, value) => {
+    const trimmed = value.trim();
+    switch (name) {
+        case "name":
+            return trimmed ? undefined : "Please tell me your name.";
+        case "email":
+            if (!trimmed) return "Please enter your email so I can reply.";
+            return EMAIL_PATTERN.test(trimmed) ? undefined : "That email doesn't look right.";
+        case "subject":
+            return trimmed ? undefined : "Please add a subject.";
+        case "message":
+            if (!trimmed) return "Please write a message.";
+            return trimmed.length >= 10 ? undefined : "Please write at least 10 characters.";
+        default:
+            return undefined;
+    }
+};
+
 // Fades and slides its children up the first time they scroll into view.
 const Reveal = ({ children, delay = 0, className }) => {
     const [ref, inView] = useInView({ threshold: 0.15 });
@@ -41,20 +71,40 @@ const Reveal = ({ children, delay = 0, className }) => {
 export const ContactSection = () => {
     const { toast } = useToast();
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-    })
+    const [formData, setFormData] = useState(emptyForm)
+    const [errors, setErrors] = useState({})
+    // Filled in only by bots, which fill every field they find. Formspree drops
+    // submissions where it isn't empty.
+    const [gotcha, setGotcha] = useState("")
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
+        // Clear a field's error as soon as it becomes valid
+        if (errors[name] && !validateField(name, value)) {
+            setErrors((prev) => ({ ...prev, [name]: undefined }));
+        }
+    };
+
+    const handleBlur = (e) => {
+        const { name, value } = e.target;
+        // Don't nag about a field the visitor has only tabbed through
+        if (!value) return;
+        setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        const nextErrors = Object.fromEntries(
+            fields.map(({ name }) => [name, validateField(name, formData[name])])
+        );
+        setErrors(nextErrors);
+        const firstInvalid = fields.find(({ name }) => nextErrors[name]);
+        if (firstInvalid) {
+            document.getElementById(firstInvalid.name)?.focus();
+            return;
+        }
 
         setIsSubmitting(true);
 
@@ -64,8 +114,9 @@ export const ContactSection = () => {
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify({
                     ...formData,
+                    _gotcha: gotcha,
                     // Formspree uses _subject as the subject line of the email you receive
-                    _subject: formData.subject ? `Portfolio: ${formData.subject}` : "New portfolio message",
+                    _subject: `Portfolio: ${formData.subject}`,
                 }),
             });
 
@@ -74,10 +125,11 @@ export const ContactSection = () => {
             }
 
             toast({
-                title: "Message Sent",
-                description: "Thank you for your message. I'll get back to you soon!"
+                title: "Message sent",
+                description: "Thanks for reaching out. I'll get back to you soon!"
             });
-            setFormData({ name: "", email: "", subject: "", message: "" });
+            setFormData(emptyForm);
+            setErrors({});
         } catch (error) {
             console.error("Contact form error:", error);
             toast({
@@ -96,10 +148,8 @@ export const ContactSection = () => {
                     Get In <span className="text-primary">Touch</span>
                 </h2>
                 <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-                    Ready to bring your vision to life?
-                    Whether you have a project in mind or just want to explore how
-                    we can elevate your digital presence, I’d love to hear from you.
-                    Let’s collaborate to build something functional, intuitive, and truly impactful.
+                    Have a project in mind, a role to fill, or just want to say hi?
+                    Send me a message and I’ll get back to you soon.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -148,62 +198,57 @@ export const ContactSection = () => {
                         </div>
                     </Reveal>
 
-                    <Reveal delay={150} className="gradient-border bg-card p-6 sm:p-8 rounded-lg">
+                    <Reveal delay={150} className="relative gradient-border bg-card p-6 sm:p-8 rounded-lg">
                         <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
 
-                        <form className="space-y-6" onSubmit={handleSubmit}>
-                            <div>
-                                <label htmlFor="name" className="block text-sm font-medium mb-2">Your Name</label>
+                        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+                            {fields.map(({ name, label, type, placeholder, multiline }) => {
+                                const error = errors[name];
+                                const Field = multiline ? "textarea" : "input";
+                                return (
+                                    <div key={name}>
+                                        <label htmlFor={name} className="block text-sm font-medium mb-2">{label}</label>
+                                        <Field
+                                            id={name}
+                                            name={name}
+                                            type={multiline ? undefined : type}
+                                            rows={multiline ? 5 : undefined}
+                                            required
+                                            value={formData[name]}
+                                            onChange={handleChange}
+                                            onBlur={handleBlur}
+                                            placeholder={placeholder}
+                                            aria-invalid={Boolean(error)}
+                                            aria-describedby={error ? `${name}-error` : undefined}
+                                            className={cn(
+                                                "w-full px-4 py-3 rounded-md border bg-background focus:outline-hidden focus:ring-2",
+                                                multiline && "resize-none",
+                                                error
+                                                    ? "border-red-500 focus:ring-red-500/60"
+                                                    : "border-input focus:ring-primary"
+                                            )}
+                                        />
+                                        {error && (
+                                            <p id={`${name}-error`} className="mt-1.5 text-sm text-red-600 dark:text-red-400">
+                                                {error}
+                                            </p>
+                                        )}
+                                    </div>
+                                );
+                            })}
+
+                            {/* Honeypot: hidden from people and screen readers, bots fill it in */}
+                            <div className="absolute -left-[9999px]" aria-hidden="true">
+                                <label htmlFor="_gotcha">Leave this field empty</label>
                                 <input
+                                    id="_gotcha"
+                                    name="_gotcha"
                                     type="text"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                                    placeholder="Your name" />
-                            </div>
-
-                            <div>
-                                <label htmlFor="email" className="block text-sm font-medium mb-2">Your Email</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                                    placeholder="youremail@email.com" />
-                            </div>
-
-                            <div>
-                                <label htmlFor="subject" className="block text-sm font-medium mb-2">Subject</label>
-                                <input
-                                    type="text"
-                                    id="subject"
-                                    name="subject"
-                                    required
-                                    value={formData.subject}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                                    placeholder="What's this about?" />
-                            </div>
-
-                            <div>
-                                <label htmlFor="message"
-                                    className="block text-sm font-medium mb-2">
-                                    Your Message</label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    required
-                                    rows={5}
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none"
-                                    placeholder="Hello, I'd like to talk about..." />
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    value={gotcha}
+                                    onChange={(e) => setGotcha(e.target.value)}
+                                />
                             </div>
 
                             <button

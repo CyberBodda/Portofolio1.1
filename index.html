@@ -9,6 +9,15 @@
       content="Abdelrahman Elmasry is a front-end developer in Cairo, Egypt, building responsive, accessible web apps with React and Tailwind CSS."
     />
     <meta name="theme-color" content="#5b45d1" />
+    <!-- Set the theme before first paint so dark-mode visitors never see a light flash.
+         A saved choice wins; otherwise follow the operating system. -->
+    <script>
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="/code_icon_purple_starry_bg.png" />
     <link rel="apple-touch-icon" href="/code_icon_purple_starry_bg.png" />
 
