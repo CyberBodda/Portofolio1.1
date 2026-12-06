@@ -28,3 +28,5 @@ node_modules
 .vite
 .DS_Store
 dist
+# Design notes (local only)
+REDESIGN.md
