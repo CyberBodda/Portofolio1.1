@@ -1,4 +1,4 @@
-import { Code2, PenTool, Wrench } from "lucide-react";
+import { Code2, Wrench } from "lucide-react";
 import {
   SiCss,
   SiFigma,
@@ -17,6 +17,7 @@ import {
 import { VscVscode } from "react-icons/vsc";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/hooks/use-in-view";
+import { SectionHeading } from "@/components/SectionHeading";
 
 const groups = [
   {
@@ -35,22 +36,17 @@ const groups = [
     ],
   },
   {
-    title: "Tooling",
+    title: "Tooling & Design",
     icon: Wrench,
-    blurb: "The workflow behind every project, from first commit to deploy.",
+    blurb: "The workflow behind every project, from the first sketch in Figma to deploy.",
     skills: [
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
       { name: "Vite", icon: SiVite },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "VS Code", icon: VscVscode },
+      { name: "Figma", icon: SiFigma },
     ],
-  },
-  {
-    title: "Design",
-    icon: PenTool,
-    blurb: "Planning layouts and flows before writing a line of code.",
-    skills: [{ name: "Figma", icon: SiFigma }],
   },
 ];
 
@@ -58,22 +54,21 @@ export const SkillsSection = () => {
   const [ref, inView] = useInView({ threshold: 0.15 });
 
   return (
-    <section id="skills" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          My <span className="text-primary">Skills</span>
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          The languages, frameworks and tools I use every day.
-        </p>
+    <section id="skills" className="pt-12 pb-24 md:pb-28 relative">
+      <div className="section-container">
+        <SectionHeading
+          eyebrow="03 · Skills"
+          title={<>My <span className="text-primary">Skills</span></>}
+          subtitle="The languages, frameworks and tools I use every day."
+        />
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {groups.map(({ title, icon: GroupIcon, blurb, skills }, index) => (
             <div
               key={title}
               style={{ transitionDelay: inView ? `${index * 120}ms` : "0ms" }}
               className={cn(
-                "gradient-border p-6 flex flex-col",
+                "rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col",
                 "transition-all duration-700 ease-out",
                 "motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0",
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -83,15 +78,15 @@ export const SkillsSection = () => {
                 <div className="p-2 rounded-full bg-primary/10">
                   <GroupIcon className="h-5 w-5 text-primary" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-semibold">{title}</h3>
+                <h3 className="text-[21px] font-semibold">{title}</h3>
               </div>
-              <p className="text-sm text-muted-foreground mb-5">{blurb}</p>
+              <p className="text-[15px] text-muted-foreground mb-5">{blurb}</p>
 
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-2.5">
                 {skills.map(({ name, icon: Icon }) => (
                   <li
                     key={name}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm bg-secondary/70 text-secondary-foreground border border-border transition-colors hover:border-primary/40 hover:text-primary"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] border border-border bg-secondary text-secondary-foreground text-sm font-medium transition-colors hover:border-primary/40"
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {name}

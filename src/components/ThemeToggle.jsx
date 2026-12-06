@@ -10,7 +10,8 @@ export const ThemeToggle = ({ className }) => {
             onClick={toggle}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className={cn(
-                "p-2 rounded-full transition-colors duration-300 hover:bg-primary/10",
+                "size-11 grid place-items-center rounded-[10px] border border-border",
+                "transition-colors duration-300 hover:bg-primary/10 hover:border-primary/40",
                 "focus-visible:outline-2 focus-visible:outline-primary",
                 className
             )}

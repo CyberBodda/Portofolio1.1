@@ -14,6 +14,8 @@
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
+  /* Darker fill for solid buttons, so white text on it passes WCAG AA */
+  --color-primary-strong: hsl(var(--primary-strong));
 
   /* These were missing: bg-secondary, text-secondary-foreground and
      text-muted-foreground are used in your components but had no color defined */
@@ -50,10 +52,11 @@
     --card: 0 0% 100%;
     --primary: 250 60% 52%;
     --primary-foreground: 0 0% 100%;
+    --primary-strong: 250 60% 52%;
     --secondary: 245 35% 91%;
     --secondary-foreground: 235 30% 20%;
     --muted-foreground: 235 12% 40%;
-    --border: 240 22% 90%;
+    --border: 240 20% 85%;
     --input: 240 22% 86%;
     --animation: 250 60% 52%;
     --gradient-end: 320 70% 52%;
@@ -67,6 +70,7 @@
     --card: 222 47% 8%;
     --primary: 250 65% 65%;
     --primary-foreground: 213 31% 91%;
+    --primary-strong: 250 62% 59%; /* ≈ #6E56D8, white text ≈ 5:1 */
     --secondary: 217 33% 14%;
     --secondary-foreground: 213 31% 91%;
     --muted-foreground: 215 20% 65%;
@@ -97,25 +101,10 @@
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-
-  @media (width >= 640px) {
-    max-width: 640px;
-  }
-  @media (width >= 768px) {
-    max-width: 768px;
-  }
-  @media (width >= 1024px) {
-    max-width: 1024px;
-  }
-  @media (width >= 1280px) {
-    max-width: 1280px;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
-  }
+/* One content width for every section, the navbar and the footer,
+   so the left and right edges never shift while scrolling */
+@utility section-container {
+  @apply mx-auto w-full max-w-6xl px-6 md:px-8;
 }
 
 @utility text-gradient {
@@ -137,10 +126,19 @@
   border: 1px solid transparent;
 }
 
+/* Solid primary button. min-h-11 keeps it at least 44px tall for touch. */
 @utility cosmic-button {
-  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
-         hover:scale-[1.02] active:scale-95;
+  @apply inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full
+         bg-primary-strong text-white font-semibold
+         transition-all duration-300 hover:bg-primary-strong/90
+         hover:shadow-[0_10px_24px_-10px_hsl(var(--primary-strong)/0.7)] active:scale-95;
+}
+
+/* Outlined companion to .cosmic-button */
+@utility outline-button {
+  @apply inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full
+         border border-border text-primary font-semibold
+         transition-colors duration-300 hover:border-primary hover:bg-primary/10;
 }
 
 
@@ -222,3 +220,46 @@ html:not(.dark) .cosmic-button:hover {
 html:not(.dark) ::selection {
   background: hsl(250 60% 52% / 0.18);
 }
+/* =====================================================================
+   Logo: the "Ae" element tile (see components/Logo.jsx).
+   Light mode is the default; .dark overrides below.
+   ===================================================================== */
+.logo-gradient { background: #5b45c9; }
+.logo-gradient .logo-tile { background: #ffffff; }
+.logo-gradient .logo-number,
+.logo-outline .logo-number { color: #5b45c9; }
+.logo-gradient .logo-symbol { color: #5b45c9; }
+.logo-symbol-gradient {
+  background-image: linear-gradient(120deg, #5b45c9, #c0367f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.logo-name { color: hsl(var(--foreground)); }
+.logo-caption { color: hsl(var(--muted-foreground)); }
+.logo-dot-1 { background: #5b45c9; }
+.logo-dot-2 { background: #8e3ea5; }
+.logo-dot-3 { background: #c0367f; }
+
+.logo-outline { background: hsl(var(--foreground)); }
+.logo-outline .logo-tile { background: hsl(var(--background)); }
+.logo-outline .logo-symbol,
+.logo-outline .logo-name,
+.logo-outline .logo-number { color: hsl(var(--foreground)); }
+.logo-outline .logo-symbol-gradient { background-image: none; color: hsl(var(--foreground)) !important; }
+
+.logo-solid { background: linear-gradient(140deg, #6e56d8, #b4489a); }
+.logo-solid .logo-symbol,
+.logo-solid .logo-number,
+.logo-solid .logo-name,
+.logo-solid .logo-caption { color: #ffffff; }
+.logo-solid .logo-symbol-gradient { background-image: none; color: #ffffff !important; }
+
+.dark .logo-gradient { background: linear-gradient(140deg, #8b75e5, #e879b9); }
+.dark .logo-gradient .logo-tile { background: hsl(var(--card)); }
+.dark .logo-gradient .logo-number { color: hsl(var(--primary) / 0.8); }
+.dark .logo-gradient .logo-symbol { color: #c4b8f7; }
+.dark .logo-symbol-gradient { background-image: linear-gradient(120deg, #a594f0, #e879b9); }
+.dark .logo-dot-1 { background: #a594f0; }
+.dark .logo-dot-2 { background: #c08bd6; }
+.dark .logo-dot-3 { background: #e879b9; }

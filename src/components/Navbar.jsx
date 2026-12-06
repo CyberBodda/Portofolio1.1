@@ -2,10 +2,12 @@ import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { Logo } from "./Logo";
 
 const navItems = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
@@ -57,7 +59,7 @@ export const Navbar = () => {
 
   // If the window grows to desktop width, close the mobile menu
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = (e) => e.matches && setIsMenuOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -67,31 +69,29 @@ export const Navbar = () => {
     <>
       <nav
         className={cn(
-          "fixed w-full z-50 transition-all duration-300",
+          "fixed w-full z-50 border-b transition-all duration-300",
           isMenuOpen
-            ? "py-4 bg-transparent"
+            ? "py-3 bg-transparent border-transparent"
             : isScrolled
-            ? "py-3 bg-background/80 backdrop-blur-md shadow-sm"
-            : "py-4"
+            ? "py-2.5 bg-background/80 backdrop-blur-md border-border/50"
+            : "py-3 border-border/50"
         )}
       >
-        <div className="container flex items-center justify-between">
+        <div className="section-container flex items-center justify-between gap-4">
           <a
             href="#hero"
             onClick={closeMenu}
             aria-label="Abdelrahman Elmasry, back to top"
-            className="font-display text-xl font-bold flex items-center gap-2"
+            className="font-display text-lg font-bold flex items-center gap-2.5 min-h-11"
           >
-            <span className="h-9 w-9 rounded-full bg-primary text-primary-foreground grid place-items-center text-sm tracking-tight">
-              AE
-            </span>
-            <span className="text-foreground">
+            <Logo size={36} />
+            <span className="text-foreground" aria-hidden="true">
               Abdelrahman<span className="text-primary">.</span>
             </span>
           </a>
 
           {/* desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const isActive = activeId === item.href.slice(1);
               return (
@@ -100,27 +100,25 @@ export const Navbar = () => {
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative py-1 transition-colors duration-300 hover:text-primary",
-                    "after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:rounded-full after:bg-primary",
-                    "after:origin-left after:transition-transform after:duration-300",
+                    "inline-flex items-center min-h-11 px-3.5 py-2.5 rounded-lg text-sm transition-colors duration-300",
                     isActive
-                      ? "text-primary after:scale-x-100"
-                      : "text-foreground/80 after:scale-x-0"
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {item.name}
                 </a>
               );
             })}
-            <ThemeToggle className="-ml-2" />
+            <ThemeToggle className="ml-2" />
           </div>
 
           {/* mobile controls: theme toggle + hamburger */}
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="p-2 text-foreground"
+              className="size-11 grid place-items-center rounded-[10px] text-foreground hover:bg-secondary transition-colors"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
@@ -135,7 +133,7 @@ export const Navbar = () => {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 md:hidden flex flex-col bg-background/95 backdrop-blur-xl",
+          "fixed inset-0 z-40 lg:hidden flex flex-col bg-background/95 backdrop-blur-xl",
           "transition-[opacity,visibility] duration-300",
           isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         )}

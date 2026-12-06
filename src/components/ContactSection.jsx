@@ -4,6 +4,7 @@ import { cn } from "../lib/utils"
 import { useToast } from "../hooks/use-toast"
 import { useInView } from "../hooks/use-in-view"
 import { useState } from "react"
+import { SectionHeading } from "./SectionHeading"
 
 const contactInfo = [
     { icon: Mail, label: "Email", value: "abdelrahmanelmasry096@gmail.com", href: "mailto:abdelrahmanelmasry096@gmail.com" },
@@ -141,101 +142,117 @@ export const ContactSection = () => {
             setIsSubmitting(false);
         }
     }
+    const renderField = ({ name, label, type, placeholder, multiline }) => {
+        const error = errors[name];
+        const Field = multiline ? "textarea" : "input";
+        return (
+            <div key={name}>
+                <label htmlFor={name} className="block text-[13px] font-medium mb-1.5">{label}</label>
+                <Field
+                    id={name}
+                    name={name}
+                    type={multiline ? undefined : type}
+                    rows={multiline ? 5 : undefined}
+                    required
+                    value={formData[name]}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    placeholder={placeholder}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? `${name}-error` : undefined}
+                    className={cn(
+                        "w-full px-3.5 rounded-[10px] border bg-background text-[15px] placeholder:text-muted-foreground/80",
+                        "focus:outline-hidden focus-visible:ring-2",
+                        multiline ? "min-h-[130px] py-3 resize-y" : "h-[46px]",
+                        error
+                            ? "border-red-500 focus-visible:ring-red-500/60"
+                            : "border-border focus-visible:ring-primary"
+                    )}
+                />
+                {error && (
+                    <p id={`${name}-error`} className="mt-1.5 text-sm text-red-600 dark:text-red-400">
+                        {error}
+                    </p>
+                )}
+            </div>
+        );
+    };
+
     return (
-        <section className="py-24 px-4 relative bg-secondary/30" id="contact">
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                    Get In <span className="text-primary">Touch</span>
-                </h2>
-                <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-                    Have a project in mind, a role to fill, or just want to say hi?
-                    Send me a message and I’ll get back to you soon.
-                </p>
+        <section
+            id="contact"
+            className="py-24 md:py-28 relative bg-[linear-gradient(180deg,transparent_0,hsl(var(--secondary)/0.55)_220px)]"
+        >
+            <div className="section-container">
+                <SectionHeading
+                    eyebrow="05 · Contact"
+                    title={<>Get In <span className="text-primary">Touch</span></>}
+                    subtitle="Looking for a front-end developer who can also talk to your users, in Arabic or English? Send me a message and I’ll get back to you soon."
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <Reveal className="space-y-10 md:pt-8">
-                        <h3 className="text-2xl font-semibold">Contact Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 items-start">
+                    <Reveal className="flex flex-col gap-3.5">
+                        <h3 className="text-[21px] font-semibold mb-1.5">Contact Information</h3>
 
-                        <ul className="space-y-6">
+                        <ul className="flex flex-col gap-3.5">
                             {contactInfo.map(({ icon: Icon, label, value, href }) => (
-                                <li key={label} className="flex items-center gap-4">
-                                    <div className="p-3 rounded-full bg-primary/10 shrink-0">
-                                        <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                                <li
+                                    key={label}
+                                    className={cn(
+                                        "relative flex items-center gap-3.5 p-4 rounded-xl border border-border bg-card",
+                                        href && "transition-colors hover:border-primary/40"
+                                    )}
+                                >
+                                    <div className="size-11 shrink-0 grid place-items-center rounded-[10px] bg-primary/15 text-primary">
+                                        <Icon className="h-5 w-5" aria-hidden="true" />
                                     </div>
-                                    <div className="min-w-0">
-                                        <h4 className="font-medium">{label}</h4>
+                                    <div className="min-w-0 flex flex-col">
+                                        <h4 className="text-[13px] text-muted-foreground">{label}</h4>
                                         {href ? (
                                             <a
                                                 href={href}
-                                                className="text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors break-all"
+                                                className="text-[15px] hover:text-primary transition-colors [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-xl"
                                             >
+                                                {/* the ::after stretches the link over the whole card, a large touch target */}
                                                 {value}
                                             </a>
                                         ) : (
-                                            <p className="text-muted-foreground">{value}</p>
+                                            <p className="text-[15px]">{value}</p>
                                         )}
                                     </div>
                                 </li>
                             ))}
                         </ul>
 
-                        <div>
-                            <h4 className="font-medium mb-4">Connect With Me</h4>
-                            <div className="flex gap-3">
-                                {socials.map(({ icon: Icon, label, href }) => (
-                                    <a
-                                        key={label}
-                                        href={href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={label}
-                                        className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
-                                    >
-                                        <Icon size={20} />
-                                    </a>
-                                ))}
-                            </div>
+                        <h4 className="mt-3.5 text-[15px] font-semibold">Connect With Me</h4>
+                        <div className="flex gap-2">
+                            {socials.map(({ icon: Icon, label, href }) => (
+                                <a
+                                    key={label}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className="size-11 grid place-items-center rounded-[10px] border border-border text-primary hover:border-primary hover:bg-primary/10 transition-colors duration-300"
+                                >
+                                    <Icon size={20} />
+                                </a>
+                            ))}
                         </div>
                     </Reveal>
 
-                    <Reveal delay={150} className="relative gradient-border bg-card p-6 sm:p-8 rounded-lg">
-                        <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
+                    <Reveal
+                        delay={150}
+                        className="relative rounded-2xl border border-border/90 bg-card/80 backdrop-blur p-6 sm:p-8 shadow-[0_30px_60px_-40px_hsl(var(--primary)/0.5)]"
+                    >
+                        <h3 className="text-[21px] font-semibold mb-5">Send a Message</h3>
 
-                        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-                            {fields.map(({ name, label, type, placeholder, multiline }) => {
-                                const error = errors[name];
-                                const Field = multiline ? "textarea" : "input";
-                                return (
-                                    <div key={name}>
-                                        <label htmlFor={name} className="block text-sm font-medium mb-2">{label}</label>
-                                        <Field
-                                            id={name}
-                                            name={name}
-                                            type={multiline ? undefined : type}
-                                            rows={multiline ? 5 : undefined}
-                                            required
-                                            value={formData[name]}
-                                            onChange={handleChange}
-                                            onBlur={handleBlur}
-                                            placeholder={placeholder}
-                                            aria-invalid={Boolean(error)}
-                                            aria-describedby={error ? `${name}-error` : undefined}
-                                            className={cn(
-                                                "w-full px-4 py-3 rounded-md border bg-background focus:outline-hidden focus:ring-2",
-                                                multiline && "resize-none",
-                                                error
-                                                    ? "border-red-500 focus:ring-red-500/60"
-                                                    : "border-input focus:ring-primary"
-                                            )}
-                                        />
-                                        {error && (
-                                            <p id={`${name}-error`} className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-                                                {error}
-                                            </p>
-                                        )}
-                                    </div>
-                                );
-                            })}
+                        <form className="flex flex-col gap-[18px]" onSubmit={handleSubmit} noValidate>
+                            {/* Name and Email side by side from sm up */}
+                            <div className="grid sm:grid-cols-2 gap-3.5">
+                                {fields.slice(0, 2).map(renderField)}
+                            </div>
+                            {fields.slice(2).map(renderField)}
 
                             {/* Honeypot: hidden from people and screen readers, bots fill it in */}
                             <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -255,11 +272,13 @@ export const ContactSection = () => {
                                 type="submit"
                                 disabled={isSubmitting}
                                 className={cn(
-                                    "cosmic-button w-full flex items-center justify-center gap-2",
+                                    "w-full h-12 inline-flex items-center justify-center gap-2 rounded-[10px]",
+                                    "bg-primary-strong text-white font-semibold text-[15px]",
+                                    "hover:bg-primary-strong/90 transition-colors",
                                     isSubmitting && "opacity-70 cursor-not-allowed"
                                 )}>
                                 {isSubmitting ? "Sending..." : "Send Message"}
-                                <Send size={16} />
+                                <Send size={16} aria-hidden="true" />
                             </button>
                         </form>
                     </Reveal>
