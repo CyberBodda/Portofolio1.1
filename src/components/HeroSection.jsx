@@ -22,7 +22,7 @@ export const HeroSection = () => {
             className={`${fade} animate-fade-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-primary/10 text-primary border border-primary/20`}
           >
             <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Front-End Developer · Cairo, Egypt
+            Full-Stack Developer · Cairo, Egypt
           </p>
 
           {/* inline-block lets the translateY in the fade-in animation actually apply to the spans */}

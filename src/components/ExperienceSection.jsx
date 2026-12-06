@@ -11,7 +11,7 @@ const experience = [
   {
     when: "Now",
     where: "Egypt",
-    role: "Front-End Developer",
+    role: "Full-Stack Developer",
     description:
       "Building React and TypeScript projects, most recently a full-stack community site with its own API, database, tests and CI.",
     lesson: "Where it all comes together",

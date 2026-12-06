@@ -187,7 +187,7 @@ export const ContactSection = () => {
                 <SectionHeading
                     eyebrow="05 · Contact"
                     title={<>Get In <span className="text-primary">Touch</span></>}
-                    subtitle="Looking for a front-end developer who can also talk to your users, in Arabic or English? Send me a message and I’ll get back to you soon."
+                    subtitle="Looking for a full-stack developer who can also talk to your users, in Arabic or English? Send me a message and I’ll get back to you soon."
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 items-start">

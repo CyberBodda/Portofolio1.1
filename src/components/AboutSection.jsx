@@ -48,10 +48,10 @@ export const AboutSection = () => {
             <h3 className="text-[26px] font-semibold">Who am I?</h3>
 
             <p className="text-muted-foreground text-[17px] leading-relaxed">
-              I’m a front-end developer from Egypt. I build responsive,
-              accessible interfaces with React, TypeScript and Tailwind CSS, and
-              I’ve recently shipped my first full-stack app, with its own API,
-              database and tests.
+              I’m a full-stack developer from Egypt. I build responsive,
+              accessible interfaces with React, TypeScript and Tailwind CSS,
+              backed by APIs built with Express and PostgreSQL. My latest
+              project ships with its own database, tests and CI.
             </p>
 
             <ul className="flex flex-wrap justify-center md:justify-start gap-2">

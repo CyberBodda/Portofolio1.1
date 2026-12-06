@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 //            "solid":    gradient fill with white text (social avatar, favicon)
 //
 // What shows depends on the size:
-//   >= 96px  atomic number 7, the three "electron shell" dots, Ae, Elmasry, Front-End
+//   >= 96px  atomic number 7, the three "electron shell" dots, Ae, Elmasry, Full-Stack
 //   >= 48px  atomic number 7 and Ae
 //   <  48px  Ae, plus a tiny 7 in the corner for the gradient variant (navbar)
 //
@@ -27,7 +27,7 @@ export const Logo = ({ size = 36, variant = "gradient", className }) => {
   const padX = size * 0.093;
 
   const label = isLarge
-    ? "Ae logo: element tile reading 7, Ae, Elmasry, Front-End"
+    ? "Ae logo: element tile reading 7, Ae, Elmasry, Full-Stack"
     : "Ae logo";
 
   return (
@@ -94,7 +94,7 @@ export const Logo = ({ size = 36, variant = "gradient", className }) => {
               Elmasry
             </span>
             <span className="logo-caption" style={{ fontSize: size * 0.046, letterSpacing: "0.08em" }}>
-              Front-End
+              Full-Stack
             </span>
           </span>
         )}

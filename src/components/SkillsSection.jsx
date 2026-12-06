@@ -1,18 +1,26 @@
-import { Code2, Wrench } from "lucide-react";
+import { Code2, Database, FlaskConical, Wrench } from "lucide-react";
 import {
   SiCss,
+  SiExpress,
   SiFigma,
   SiGit,
   SiGithub,
+  SiGithubactions,
   SiHtml5,
   SiJavascript,
   SiNextdotjs,
   SiNodedotjs,
+  SiPostgresql,
+  SiPrisma,
   SiReact,
+  SiReactquery,
   SiReactrouter,
   SiTailwindcss,
+  SiTestinglibrary,
   SiTypescript,
   SiVite,
+  SiVitest,
+  SiZod,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { cn } from "@/lib/utils";
@@ -33,6 +41,29 @@ const groups = [
       { name: "React Router", icon: SiReactrouter },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "TanStack Query", icon: SiReactquery },
+    ],
+  },
+  {
+    title: "Backend & Data",
+    icon: Database,
+    blurb: "Designing REST APIs and databases that stay correct under real use.",
+    skills: [
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Zod", icon: SiZod },
+    ],
+  },
+  {
+    title: "Testing & CI",
+    icon: FlaskConical,
+    blurb: "Automated checks on every push, so changes ship with confidence.",
+    skills: [
+      { name: "Vitest", icon: SiVitest },
+      { name: "Testing Library", icon: SiTestinglibrary },
+      { name: "GitHub Actions", icon: SiGithubactions },
     ],
   },
   {
@@ -43,7 +74,6 @@ const groups = [
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
       { name: "Vite", icon: SiVite },
-      { name: "Node.js", icon: SiNodedotjs },
       { name: "VS Code", icon: VscVscode },
       { name: "Figma", icon: SiFigma },
     ],
@@ -59,7 +89,7 @@ export const SkillsSection = () => {
         <SectionHeading
           eyebrow="03 · Skills"
           title={<>My <span className="text-primary">Skills</span></>}
-          subtitle="The languages, frameworks and tools I use every day."
+          subtitle="From the interface to the database, the tools I use every day."
         />
 
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-6">
